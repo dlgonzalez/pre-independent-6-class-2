@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Independent 6: Blending Worlds (Class 2)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Premium, Professional Adult Palette */
+            --primary: #1E293B; /* Deep Slate */
+            --primary-light: #334155;
+            --accent: #D97706; /* Rich Amber */
+            --accent-hover: #B45309;
+            --accent-light: #FEF3C7;
+            --bg-main: #F1F5F9; /* Very Light Slate */
+            --bg-card: #FFFFFF;
+            --text-main: #334155;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --success: #059669;
+            --success-bg: #D1FAE5;
+            --error: #DC2626;
+            --error-bg: #FEE2E2;
+            --border: #E2E8F0;
+            --highlight: #E0F2FE;
+            --highlight-text: #0369A1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-main); 
+            color: var(--text-main); 
+            line-height: 1.7; 
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            color: var(--text-dark); 
+            font-weight: 700; 
+            line-height: 1.3;
+        }
+
+        p { margin-bottom: 1.2rem; }
+        
+        header { 
+            background: linear-gradient(135deg, var(--primary) 0%, #0F172A 100%); 
+            color: white; 
+            padding: 3rem 1.5rem 5rem 1.5rem; 
+            position: relative;
+        }
+        
+        .header-content { max-width: 1000px; margin: 0 auto; }
+        .header-tag { display: inline-block; background-color: rgba(255,255,255,0.1); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 1rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); }
+        .header-title { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; color: white; }
+        .header-meta { font-size: 1rem; color: #94a3b8; font-weight: 500; }
+
+        .teacher-intro {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem auto;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            border-left: 6px solid var(--accent);
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .teacher-avatar {
+            font-size: 3rem;
+            background: var(--accent-light);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .teacher-intro h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .teacher-intro p { margin-bottom: 0; font-size: 1.05rem; color: var(--text-dark); }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .nav-tabs { 
+            display: flex; 
+            gap: 0.5rem; 
+            overflow-x: auto; 
+            padding: 0.5rem; 
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            scrollbar-width: none; 
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        
+        .tab-btn { 
+            background-color: transparent; 
+            color: var(--text-muted); 
+            border: none; 
+            padding: 0.75rem 1.25rem; 
+            border-radius: 0.5rem; 
+            cursor: pointer; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            transition: all 0.2s ease; 
+            white-space: nowrap; 
+        }
+        .tab-btn:hover { background-color: var(--bg-main); color: var(--text-dark); }
+        .tab-btn.active { background-color: var(--primary); color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        main { max-width: 1000px; margin: 0 auto 4rem auto; padding: 0 1rem; }
+        .section-container { display: none; animation: slideUp 0.4s ease-out forwards; opacity: 0; transform: translateY(10px); }
+        .section-container.active { display: block; }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .card { 
+            background-color: var(--bg-card); 
+            border-radius: 1rem; 
+            padding: 2.5rem; 
+            margin-bottom: 2rem; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05); 
+            border: 1px solid var(--border); 
+        }
+        
+        .card-header { margin-bottom: 2rem; }
+        
+        .book-badge { 
+            display: inline-flex; align-items: center; gap: 0.5rem; 
+            background-color: var(--primary); color: white; 
+            padding: 0.35rem 1rem; border-radius: 0.5rem; 
+            font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
+            text-transform: uppercase; margin-bottom: 1rem; 
+        }
+        
+        .bridging-context { 
+            font-size: 1.05rem; color: var(--text-dark); 
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent); 
+            padding: 1rem 1.5rem; border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 2rem; font-weight: 500;
+        }
+
+        .btn { 
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            background-color: var(--primary); color: white; 
+            border: none; padding: 0.85rem 1.75rem; border-radius: 0.5rem; 
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn:hover { background-color: var(--primary-light); transform: translateY(-1px); box-shadow: 0 4px 6px rgba(0,0,0,0.15); }
+        .btn-accent { background-color: var(--accent); color: white; }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        
+        .quiz-item { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: #f8fafc; transition: all 0.3s ease; }
+        .quiz-item:hover { border-color: #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .quiz-question { font-weight: 600; margin-bottom: 1rem; font-size: 1.05rem; color: var(--text-dark); }
+        .quiz-options { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        
+        .option-btn { 
+            background-color: white; border: 2px solid var(--border); 
+            padding: 0.6rem 1.25rem; border-radius: 0.5rem; cursor: pointer; 
+            font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.95rem; 
+            color: var(--text-main); transition: all 0.2s; 
+        }
+        .option-btn:hover { border-color: var(--primary-light); background: #f1f5f9; }
+        .option-btn.selected { background-color: var(--primary); color: white; border-color: var(--primary); }
+        
+        .feedback-banner { margin-top: 1rem; padding: 1rem 1.5rem; border-radius: 0.5rem; font-weight: 500; display: none; font-size: 0.95rem; animation: slideUp 0.3s ease-out; }
+        .feedback-banner.success { display: block; background-color: var(--success-bg); color: #065f46; border: 1px solid #34d399; }
+        .feedback-banner.error { display: block; background-color: var(--error-bg); color: #991b1b; border: 1px solid #f87171; }
+        .feedback-banner.info { display: block; background-color: var(--highlight); color: var(--highlight-text); border: 1px solid #7dd3fc; }
+        
+        .inline-select { 
+            appearance: none; background-color: white; border: 2px solid var(--border); 
+            border-radius: 0.35rem; padding: 0.25rem 2rem 0.25rem 0.75rem; 
+            font-weight: 700; color: var(--accent); cursor: pointer; font-size: 0.95rem; 
+            outline: none; transition: all 0.2s; font-family: 'Inter', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23D97706'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); 
+            background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1.2em; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .inline-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+        .inline-select.correct { border-color: var(--success); color: var(--success); background-image: none; background-color: var(--success-bg); }
+        .inline-select.incorrect { border-color: var(--error); color: var(--error); background-image: none; background-color: var(--error-bg); }
+
+        .grammar-concept { background-color: var(--primary); color: white; padding: 2rem; border-radius: 0.75rem; margin-bottom: 2rem; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+        .grammar-concept h4 { color: var(--accent-light); margin-bottom: 1.25rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;}
+        .highlight-past { color: #fca5a5; font-weight: 700; background: rgba(252, 165, 165, 0.15); padding: 0.1rem 0.3rem; border-radius: 0.25rem; } 
+        .highlight-future { color: #6ee7b7; font-weight: 700; background: rgba(110, 231, 183, 0.15); padding: 0.1rem 0.3rem; border-radius: 0.25rem; } 
+
+        textarea { width: 100%; padding: 1.25rem; border: 2px solid var(--border); border-radius: 0.75rem; font-family: 'Inter', sans-serif; font-size: 1rem; resize: vertical; min-height: 120px; margin-bottom: 1rem; outline: none; transition: all 0.2s; background: #f8fafc; line-height: 1.6;}
+        textarea:focus { border-color: var(--accent); background: white; box-shadow: 0 0 0 4px var(--accent-light); }
+        
+        details { background-color: white; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.5rem; transition: all 0.3s; }
+        summary { font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; color: var(--primary); outline: none; font-size: 1.1rem; display: flex; align-items: center; }
+        details > p, details > div { margin-top: 1.25rem; font-size: 1rem; color: var(--text-main); border-top: 1px solid var(--border); padding-top: 1.25rem; }
+
+        .api-box { background: linear-gradient(to bottom right, #0F172A, #1E293B); color: #e2e8f0; padding: 2rem; border-radius: 0.75rem; font-size: 0.95rem; margin-top: 1.5rem; border-left: 5px solid var(--accent); display: none; line-height: 1.7; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); }
+        .spinner { display: inline-block; width: 1.25rem; height: 1.25rem; border: 3px solid rgba(255,255,255,0.2); border-radius: 50%; border-top-color: var(--accent); animation: spin 1s ease-in-out infinite; margin-right: 0.75rem; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 2rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--border); }
+        th, td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 1rem 1.25rem; text-align: left; }
+        th { background-color: var(--bg-main); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-dark); border-bottom: 2px solid var(--border); }
+        tr:last-child td { border-bottom: none; }
+        td:last-child, th:last-child { border-right: none; }
+        td { background-color: white; }
+
+        /* Helpers */
+        .instruction-label { font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; display: block; }
+
+        /* New Classes for Teaching & Objectives */
+        .objectives-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto 2rem auto; padding: 0 1rem; }
+        @media (max-width: 768px) { .objectives-grid { grid-template-columns: 1fr; } }
+        .obj-card { background: white; border-radius: 1rem; padding: 1.5rem; border-top: 4px solid var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .obj-card.agenda { border-top-color: var(--primary); }
+        .obj-card h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 1.2rem; }
+        .obj-list { list-style: none; margin-left: 0; }
+        .obj-list li { margin-bottom: 0.5rem; display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.95rem; }
+        .obj-list li::before { content: '✓'; color: var(--success); font-weight: bold; }
+        .agenda-list { counter-reset: agenda-counter; list-style: none; }
+        .agenda-list li { counter-increment: agenda-counter; margin-bottom: 0.75rem; font-size: 0.95rem; display: flex; align-items: center; gap: 0.75rem;}
+        .agenda-list li::before { content: counter(agenda-counter); background: var(--primary-light); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; flex-shrink: 0;}
+        
+        .teaching-block { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        @media (max-width: 768px) { .teaching-block { grid-template-columns: 1fr; } }
+        .tip-box { background: var(--highlight); border-left: 4px solid var(--highlight-text); padding: 1.25rem; border-radius: 0 0.5rem 0.5rem 0; }
+        .pitfall-box { background: var(--error-bg); border-left: 4px solid var(--error); padding: 1.25rem; border-radius: 0 0.5rem 0.5rem 0; }
+        .tip-title { font-weight: 700; color: var(--highlight-text); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;}
+        .pitfall-title { font-weight: 700; color: #991b1b; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;}
+        
+        .sample-answer-box { background: #fdfbf7; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 0.75rem; margin-top: 1rem; font-family: 'Inter', sans-serif; font-style: italic; color: #4b5563; position: relative;}
+        .sample-answer-box::before { content: '📝 Sample Answer'; position: absolute; top: -12px; left: 1rem; background: var(--accent); color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; font-style: normal; }
+        
+        .wheel-container { background: linear-gradient(135deg, #1E293B, #0F172A); padding: 3rem; border-radius: 1rem; text-align: center; color: white; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);}
+        .wheel-result { font-size: 1.5rem; font-weight: 700; margin: 2rem 0; min-height: 80px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.2); }
+        .shake-anim { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="header-tag">Pre-Independent 6 | Unit 3</span>
+            <h1 class="header-title">Blending Worlds: Eating Customs</h1>
+            <div class="header-meta">
+                Class 2 • Word Formation & Verbal Complements • Adult Learning Module
+            </div>
+        </div>
+    </header>
+
+    
+
+    <div class="nav-container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('phase1', this)">1. Warm-up: Etiquette</button>
+            <button class="tab-btn" onclick="showTab('phase2', this)">2. Listening: Book Integration</button>
+            <button class="tab-btn" onclick="showTab('phase3a', this)">3A. Word Formation</button>
+            <button class="tab-btn" onclick="showTab('phase3b', this)">3B. Grammar Focus</button>
+            <button class="tab-btn" onclick="showTab('phase4', this)">4. Guided Syntax</button>
+            <button class="tab-btn" onclick="showTab('phase5', this)">5. Writing & AI Coach</button>
+            <button class="tab-btn" onclick="showTab('phase6', this)">6. Wrap-Up Game</button>
+        </div>
+    </div>
+
+    <main>
+        <section id="phase1" class="section-container active">
+            
+            <div class="teacher-intro">
+                <div class="teacher-avatar">👨‍🏫</div>
+                <div>
+                    <h3>Welcome to Class 2!</h3>
+                    <p>Hello everyone! In our last class, we discussed cultural awareness and took a fascinating quiz about global habits. Today, we dive into the specific world of <strong>eating customs</strong>.</p> 
+                    <p style="margin-top: 0.5rem; color: var(--accent); font-weight: 600;">⚠️ Before we begin, please make sure you have your book open to page <strong>[Insert Page # here]</strong>. If you don't have it, let me know in the chat! We will use it for our listening practice.</p>
+                    <p style="margin-top: 0.5rem;">After our listening, we will level up your vocabulary by mastering word formation and tackle some tricky verbs that change meaning. Let's get started!</p>
+                </div>
+            </div>
+
+            <div class="objectives-grid">
+                <div class="obj-card">
+                    <h3>🎯 Class Objectives</h3>
+                    <ul class="obj-list">
+                        <li><strong>Discuss:</strong> Global eating habits and how to adapt to unfamiliar cultural situations.</li>
+                        <li><strong>Vocabulary:</strong> Master a broader matrix of affixes (prefixes and suffixes) to dynamically form new words.</li>
+                        <li><strong>Grammar:</strong> Accurately use verbs + gerunds/infinitives depending on the intended time or action.</li>
+                        <li><strong>Writing:</strong> Draft a cultural blog post utilizing 5 specific sentence varieties.</li>
+                    </ul>
+                </div>
+                <div class="obj-card agenda">
+                    <h3>📋 Class Agenda</h3>
+                    <ol class="agenda-list">
+                        <li>Warm-Up: The Global Etiquette Analyzer</li>
+                        <li>Listening: The <em>Gursha</em> Experience (Audio 3.01)</li>
+                        <li>Mechanics A: Word Formation Matrix</li>
+                        <li>Mechanics B: The Meaning Splitter (Grammar)</li>
+                        <li>Productive Bridge: Guided Syntax Check</li>
+                        <li>Autonomous Output: The Cultural Blogger</li>
+                        <li>Wrap-Up: The Chameleon Challenge</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Photos B: Connect to Context</div>
+                    <h2>Phase 1: The Global Etiquette Analyzer</h2>
+                </div>
+                
+                <p class="bridging-context"><strong>Teacher Note:</strong> Look at the photos on page <strong>[Insert Page #]</strong> showing different ways of eating. Before we listen to a story about Ethiopian customs, let's test what you already know about global dining etiquette. Is the behavior described culturally accurate, or a major faux pas (social mistake)?</p>
+                
+                <div id="warmup-container">
+                    <!-- Injected via JS -->
+                </div>
+                <div id="warmup-score" class="feedback-banner"></div>
+            </div>
+        </section>
+
+        <section id="phase2" class="section-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Exercises C & D: Audio Track 3.01</div>
+                    <h2>Phase 2: The Gursha Experience (Listening)</h2>
+                </div>
+
+                <p class="bridging-context"><strong>Teacher Note:</strong> It's time to open your textbook or student portal! Please locate and play <strong>Audio Track 3.01</strong>. Listen to the man talk about his experiences with traditional foods when he lived in Ethiopia. Take notes, and then answer the book's questions below.</p>
+
+                <div class="quiz-item">
+                    <span class="instruction-label">Exercise C — Comprehension Check</span>
+                    <p>After listening to track 3.01, write your answers to the three core questions from your book.</p>
+                    
+                    <div style="margin-top: 1rem;">
+                        <label style="font-weight: 600; font-size:0.95rem; display:block; margin-bottom:0.5rem;">1. What food do a lot of Ethiopians not eat?</label>
+                        <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 0.5rem; margin-bottom: 1rem; font-family:inherit;" placeholder="Type your answer based on the audio...">
+                        
+                        <label style="font-weight: 600; font-size:0.95rem; display:block; margin-bottom:0.5rem;">2. What is <em>gursha</em>?</label>
+                        <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 0.5rem; margin-bottom: 1rem; font-family:inherit;" placeholder="Type your answer based on the audio...">
+                        
+                        <label style="font-weight: 600; font-size:0.95rem; display:block; margin-bottom:0.5rem;">3. How does the man feel about <em>gursha</em>?</label>
+                        <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 0.5rem; margin-bottom: 1rem; font-family:inherit;" placeholder="Type your answer based on the audio...">
+                    </div>
+
+                    <details>
+                        <summary>👩‍🏫 View Teacher's Guide (Check your answers)</summary>
+                        <div style="background: var(--bg-main); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--success);">
+                            <p><strong>Compare your notes with the typical answers:</strong></p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-main);">
+                                <li><strong>1.</strong> A lot of Ethiopians do not eat pork. The dishes are mostly spiced lentils, beef, and vegetables.</li>
+                                <li><strong>2.</strong> <em>Gursha</em> is the act of rolling up food in <em>injera</em> (flatbread) and placing it directly into someone else's mouth as a sign of friendship.</li>
+                                <li><strong>3.</strong> At first, he felt completely shocked and unnatural. However, as the night went on, he got used to it and felt it made the meal incredibly communal and warm.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="quiz-item">
+                    <span class="instruction-label">Exercise D — Personal Reflection</span>
+                    <p>Now, reflect on the situation and your own life. Draft your responses below to prepare for our speaking session.</p>
+                    <textarea placeholder="1. How would you have responded in the situation?&#10;2. Describe a situation where you had to adapt. How did you feel?&#10;3. Are you good at adapting? Explain." rows="6"></textarea>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="phase3a" class="section-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Vocabulary A & B: Expanded</div>
+                    <h2>Phase 3A: The Word Formation Matrix</h2>
+                </div>
+
+                <p class="bridging-context"><strong>Teacher Note:</strong> Your book on page <strong>[Insert Page # here]</strong> introduces the negative prefixes <em>un-</em>, <em>in-</em>, and <em>im-</em>. But why stop there? In professional adult contexts, you must master a broader matrix of affixes to adapt your vocabulary dynamically. Let's learn the rules before we practice!</p>
+
+                <div class="teaching-block">
+                    <div class="tip-box">
+                        <div class="tip-title">💡 Pro-Tip: The "IN-" Chameleons</div>
+                        <p style="font-size: 0.95rem; color: var(--text-dark);">The prefix <strong>in-</strong> (meaning 'not') changes its spelling to match the first letter of the root word. It blends in!</p>
+                        <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: var(--text-main); margin-top: 0.5rem;">
+                            <li>Before <strong>p, b, m</strong> ➔ becomes <strong>im-</strong> (<strong>im</strong>polite, <strong>im</strong>possible)</li>
+                            <li>Before <strong>l</strong> ➔ becomes <strong>il-</strong> (<strong>il</strong>logical, <strong>il</strong>legal)</li>
+                            <li>Before <strong>r</strong> ➔ becomes <strong>ir-</strong> (<strong>ir</strong>regular, <strong>ir</strong>responsible)</li>
+                        </ul>
+                    </div>
+                    <div class="pitfall-box">
+                        <div class="pitfall-title">⚠️ Common Pitfall: Nouns vs. Adjectives</div>
+                        <p style="font-size: 0.95rem; color: var(--text-dark);">Don't mix up your suffixes! Suffixes tell us the <em>part of speech</em>.</p>
+                        <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: var(--text-main); margin-top: 0.5rem;">
+                            <li><strong>-ness / -ity / -ment / -tion</strong> = NOUNS (The concept). <br><em>Example: "Cultural <strong>awareness</strong> is key."</em></li>
+                            <li><strong>-able / -al / -ful / -ous</strong> = ADJECTIVES (The description). <br><em>Example: "This chair is uncomfort<strong>able</strong>."</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Prefix (Meaning: Not / Opposite)</th>
+                        <th>Noun Suffix (Concept/State)</th>
+                        <th>Adjective Suffix (Descriptor)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>un-</strong> (unbelievable, unnatural)<br><strong>in- / im- / il- / ir-</strong> (incorrect, impolite, illogical)<br><strong>dis-</strong> (disrespect, discomfort)<br><strong>mis-</strong> (misunderstand, misjudge)</td>
+                        <td><strong>-ment</strong> (arrangement, judgment)<br><strong>-ness</strong> (politeness, awareness)<br><strong>-tion / -sion</strong> (tradition, decision)<br><strong>-ity</strong> (similarity, reality)</td>
+                        <td><strong>-able / -ible</strong> (comfortable, visible)<br><strong>-al</strong> (cultural, traditional)<br><strong>-ful / -less</strong> (respectful, careless)<br><strong>-ous</strong> (adventurous, nervous)</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Architectural Drill (20 Items)</h3>
+                <p>Complete the sentences by selecting the correct prefix or suffix to form the appropriate word for the context. This will build your automaticity.</p>
+                
+                <div id="vocab-container" style="background: white; border: 1px solid var(--border); border-radius: 0.5rem; padding: 1rem;">
+                    <!-- Injected via JS -->
+                </div>
+                <button class="btn" style="margin-top: 1.5rem;" onclick="checkVocab()">Verify Word Formations</button>
+                <div id="vocab-feedback" class="feedback-banner"></div>
+            </div>
+        </section>
+
+        <section id="phase3b" class="section-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Grammar A & B</div>
+                    <h2>Phase 3B: The Meaning Splitter</h2>
+                </div>
+
+                <p class="bridging-context"><strong>Teacher Note:</strong> Turn to page <strong>[Insert Page # here]</strong>, Grammar Exercises A and B. Some verbs change their meaning entirely depending on whether they are followed by a gerund (-ing) or an infinitive (to + verb). This is a classic area where advanced learners make mistakes. Let's crack the code together!</p>
+
+                <div class="teaching-block" style="margin-bottom: 1rem;">
+                    <div class="pitfall-box" style="border-left-color: var(--accent); background: var(--accent-light);">
+                        <div class="pitfall-title" style="color: var(--accent-hover);">🛑 The "Stop" Trap</div>
+                        <p style="font-size: 0.95rem; color: var(--text-dark);">This is the most common mistake. Read carefully:</p>
+                        <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: var(--text-dark); margin-top: 0.5rem;">
+                            <li><em>"I stopped <strong>smoking</strong>."</em> = Good! You quit the bad habit completely. (Stop + Gerund)</li>
+                            <li><em>"I stopped <strong>to smoke</strong>."</em> = Bad! You paused what you were doing in order to light a cigarette. (Stop + Infinitive)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grammar-concept">
+                    <h4>⏳ The "Time Travel" Rule (Remember / Forget)</h4>
+                    <p style="color: rgba(255,255,255,0.9);">Look at the timeline of the action:</p>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: white;">
+                        <li style="margin-bottom: 0.5rem;"><span class="highlight-past">Looking Back (Past Memory):</span> Use the <strong>Gerund (-ing)</strong>.<br><em>"I'll never forget <span class="highlight-past">feeling</span> uncomfortable."</em> (The feeling happened first, now I remember it).</li>
+                        <li><span class="highlight-future">Looking Forward (Future Duty):</span> Use the <strong>Infinitive (to)</strong>.<br><em>"Don't forget <span class="highlight-future">to call</span> us."</em> (The remembering happens first, then the action).</li>
+                    </ul>
+                    
+                    <h4>🔄 The "Action Shift" Rule (Stop / Go on)</h4>
+                    <ul style="margin-left: 1.5rem; color: white;">
+                        <li style="margin-bottom: 0.25rem;"><strong>Stop + Gerund:</strong> Quitting an action permanently or temporarily. <em>"I stopped <span class="highlight-past">eating</span> meat."</em></li>
+                        <li style="margin-bottom: 0.25rem;"><strong>Stop + Infinitive:</strong> Pausing <em>in order to</em> do something else. <em>"We stopped <span class="highlight-future">to appreciate</span> the view."</em></li>
+                        <li style="margin-bottom: 0.25rem;"><strong>Go on + Gerund:</strong> Continuing the exact same action. <em>"We went on <span class="highlight-past">feeding</span> each other."</em></li>
+                        <li><strong>Go on + Infinitive:</strong> Moving to a completely new, next action. <em>"I went on <span class="highlight-future">to write</span> a blog."</em></li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Diagnostic Drill (15 Items)</h3>
+                <p>Apply the rules from the box above to complete these sentences.</p>
+                <div id="grammar-container" style="background: white; border: 1px solid var(--border); border-radius: 0.5rem; padding: 1rem;">
+                    <!-- Injected via JS -->
+                </div>
+                <button class="btn" style="margin-top: 1.5rem;" onclick="checkGrammar()">Run Grammar Diagnostic</button>
+                <div id="grammar-feedback" class="feedback-banner"></div>
+            </div>
+        </section>
+
+        <section id="phase4" class="section-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Grammar C: Productive Bridge</div>
+                    <h2>Phase 4: Adaptation Syntax Check</h2>
+                </div>
+
+                <p class="bridging-context"><strong>Teacher Note:</strong> Before you write your full blog post, let's prove your structural accuracy. Respond to the 3 scenarios below using exactly ONE sentence per scenario. Follow the specific constraints!</p>
+
+                <div class="quiz-item">
+                    <p class="quiz-question">Scenario 1: You are traveling in Japan and someone corrected how you held your chopsticks. Looking back, how do you feel about that memory?</p>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem; background: white; padding: 0.5rem; border-radius: 0.25rem;"><em>Constraint: Must use "remember" + Gerund AND a negative prefix (e.g., uncomfortable, impolite).</em></p>
+                    <textarea id="gp-1" rows="2" placeholder="e.g., I remember feeling quite embarrassed when..."></textarea>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question">Scenario 2: You are giving advice to a friend traveling to a foreign country regarding tipping at restaurants.</p>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem; background: white; padding: 0.5rem; border-radius: 0.25rem;"><em>Constraint: Must use "forget" + Infinitive AND a noun suffix (e.g., payment, arrangement).</em></p>
+                    <textarea id="gp-2" rows="2" placeholder="e.g., Don't forget to leave a small..."></textarea>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question">Scenario 3: Describe a time you quit a bad dietary habit.</p>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem; background: white; padding: 0.5rem; border-radius: 0.25rem;"><em>Constraint: Must use "stop" + Gerund AND an adjective suffix (e.g., natural, healthy).</em></p>
+                    <textarea id="gp-3" rows="2" placeholder="e.g., Two years ago, I stopped eating..."></textarea>
+                </div>
+
+                <button class="btn btn-accent" onclick="checkGuided()">Verify Syntax Constraints</button>
+                <div id="guided-feedback" class="feedback-banner"></div>
+            </div>
+        </section>
+
+        <section id="phase5" class="section-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="book-badge">📘 Unit 3, Writing A-E</div>
+                    <h2>Phase 5: The Cultural Blogger</h2>
+                </div>
+
+                <p class="bridging-context"><strong>Teacher Note:</strong> On page <strong>[Insert Page # here]</strong>, Writing Exercise A, read Ariadne's blog post. Notice how she uses different sentence types to keep it interesting? It doesn't sound like a robot wrote it! Now it's your turn. Write a 150-200 word blog post explaining the eating habits of your home country to a foreigner.</p>
+
+                <div class="teaching-block">
+                    <div class="tip-box" style="border-radius: 0.5rem; border-left: none; border-top: 4px solid var(--highlight-text);">
+                        <div class="tip-title">🏗️ Guided Paragraph Structure</div>
+                        <ol style="margin-left: 1.25rem; font-size: 0.9rem; color: var(--text-main); margin-top: 0.5rem;">
+                            <li style="margin-bottom: 0.5rem;"><strong>Introduction:</strong> State where you are from and give your <em>personal opinion</em> about the food culture.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>The Facts:</strong> Describe typical breakfast/lunch using a <em>simple informational sentence</em>. Give a <em>complex example</em> (using "such as").</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>The Twist:</strong> Share an <em>interesting/funny fact</em> with an exclamation mark (!). Include a memory using "remember + -ing".</li>
+                            <li><strong>Conclusion:</strong> End with a <em>rhetorical question</em> (?) to engage your readers.</li>
+                        </ol>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                        <details style="margin-bottom: 0;">
+                            <summary>👁️ Reveal Teacher's Sample Answer</summary>
+                            <div class="sample-answer-box">
+                                "I grew up in Mexico, and <strong>I truly believe</strong> our eating habits are centered around family and time. <strong>A typical breakfast is quite heavy.</strong> We often eat dishes <strong>such as</strong> chilaquiles or eggs with beans to start the day. <br><br>
+                                However, the most important meal is lunch, usually eaten late around 2:00 or 3:00 PM. <strong>I remember coming</strong> home from school and smelling the spices from the street! <strong>Some people even eat cactus!</strong> In the evening, we stop to have a very light dinner, like sweet bread and coffee. <br><br>
+                                <strong>Have you ever tried authentic Mexican street food?</strong>"
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div style="background-color: var(--highlight); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 1.5rem; border: 1px solid #bae6fd;">
+                    <h4 style="margin-bottom: 0.75rem; color: var(--highlight-text); display: flex; align-items: center; gap: 0.5rem;">⚙️ AI Coach Requirements</h4>
+                <!-- AI Coach Simulated API Box -->
+                <div id="api-box" class="api-box">
+                    <div id="api-loading" style="display: none;">
+                        <span class="spinner"></span> <span>Coach is analyzing syntactical variety and structural constraints...</span>
+                    </div>
+                    <div id="api-response" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="phase6" class="section-container">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h2>Phase 6: Class Wrap-Up Game 🎉</h2>
+                </div>
+                
+                <p class="bridging-context" style="text-align: left;"><strong>Teacher Note:</strong> Amazing work today! We've covered cultural etiquette, advanced word formation, tricky verbs, and blog writing. To finish our class with some energy, let's play <strong>The Cultural Chameleon Challenge</strong>. Spin the wheel to get your final speaking scenario!</p>
+                
+                <div class="wheel-container">
+                    <h3 style="color: var(--accent-light); margin-bottom: 1rem; font-size: 1.75rem;">🎡 The Chameleon Challenge</h3>
+                    <p style="font-size: 1.05rem; opacity: 0.9;">Click 'Spin' to reveal a random cultural scenario. You have <strong>30 seconds</strong> to speak out loud (or type in the chat). You MUST include at least one <strong>Target Verb (stop/remember/forget/go on)</strong> AND one <strong>Affix</strong> we learned today!</p>
+                    
+                    <div id="wheel-result" class="wheel-result">
+                        ❓ Press 'Spin' to reveal your scenario!
+                    </div>
+                    
+                    <button class="btn btn-accent" style="font-size: 1.25rem; padding: 1rem 3rem; border-radius: 999px; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);" onclick="spinWheel()">SPIN THE WHEEL 🎰</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Tab Navigation Logic
+        function showTab(tabId, btnElement) {
+            document.querySelectorAll('.section-container').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Helper for CSS Variables
+        function varColor(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+        // --- Phase 1: Etiquette Data & Logic ---
+        const warmupData = [
+            { q: "In Japan, you should leave a little bit of food on your plate to show you are full.", a: false, exp: "Faux Pas! In Japan, it's polite to finish everything. Leaving food is a custom in some parts of China." },
+            { q: "In India and the Middle East, you should only eat with your right hand.", a: true, exp: "Cultural Norm! The left hand is traditionally considered unclean for eating." },
+            { q: "In Italy, it is completely normal to order a cappuccino after dinner.", a: false, exp: "Faux Pas! Italians generally only drink milky coffees like cappuccino in the morning." },
+            { q: "In France, bread is placed directly on the table, not on a separate plate.", a: true, exp: "Cultural Norm! Bread is meant to be broken and placed directly on the tablecloth." },
+            { q: "In South Korea, it is polite to pour your own drink first before pouring for others.", a: false, exp: "Faux Pas! You should pour for others (especially elders) first, and let someone else pour for you." },
+            { q: "In Thailand, the fork is used to push food onto the spoon, and only the spoon goes into your mouth.", a: true, exp: "Cultural Norm! Putting a fork directly into your mouth is considered impolite for rice dishes." }
+        ];
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            let html = '';
+            warmupData.forEach((item, index) => {
+                html += `
+                    <div class="quiz-item">
+                        <p class="quiz-question">${index + 1}. ${item.q}</p>
+                        <div class="quiz-options" id="wu-opts-${index}">
+                            <button class="option-btn" onclick="selectWarmup(${index}, true, this)">Cultural Norm</button>
+                            <button class="option-btn" onclick="selectWarmup(${index}, false, this)">Faux Pas</button>
+                        </div>
+                        <div id="wu-feed-${index}" class="feedback-banner" style="margin-top: 1rem;"></div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        let warmupScore = 0;
+        let warmupAnswered = 0;
+
+        function selectWarmup(index, userGuess, btn) {
+            const optsContainer = document.getElementById(`wu-opts-${index}`);
+            if(optsContainer.classList.contains('answered')) return; // lock
+
+            optsContainer.classList.add('answered');
+            btn.classList.add('selected');
+            
+            const feedback = document.getElementById(`wu-feed-${index}`);
+            const isCorrect = userGuess === warmupData[index].a;
+            
+            if(isCorrect) {
+                warmupScore++;
+                feedback.className = "feedback-banner success";
+                feedback.innerHTML = `✅ <strong>Correct.</strong> ${warmupData[index].exp}`;
+            } else {
+                feedback.className = "feedback-banner error";
+                feedback.innerHTML = `❌ <strong>Incorrect.</strong> ${warmupData[index].exp}`;
+            }
+            
+            warmupAnswered++;
+            if(warmupAnswered === warmupData.length) {
+                const totalFeed = document.getElementById('warmup-score');
+                totalFeed.className = "feedback-banner info";
+                totalFeed.innerHTML = `🎓 <strong>Teacher's Note:</strong> Analysis Complete! You identified ${warmupScore}/${warmupData.length} customs correctly. Great preparation for our listening exercise.`;
+            }
+        }
+
+        // --- Phase 3A: Expanded Word Formation Logic ---
+        const vocabData = [
+            { text: "1. The host's rudeness made me feel very [prefix]comfortable.", opts: ["un", "in", "im", "dis"], a: "un" },
+            { text: "2. Leaving food on your plate in Japan is highly [prefix]polite.", opts: ["un", "in", "im", "mis"], a: "im" },
+            { text: "3. There was a huge [prefix]understanding about the tipping rules.", opts: ["un", "dis", "mis", "il"], a: "mis" },
+            { text: "4. The manager showed complete [prefix]respect to the local customs.", opts: ["un", "dis", "im", "ir"], a: "dis" },
+            { text: "5. It is [prefix]logical to assume everyone eats with a fork.", opts: ["in", "im", "il", "ir"], a: "il" },
+            { text: "6. His behavior at the dinner table was highly [prefix]appropriate.", opts: ["un", "in", "im", "dis"], a: "in" },
+            { text: "7. Expecting everyone to speak English is an [prefix]realistic expectation.", opts: ["un", "in", "ir", "mis"], a: "un" },
+            { text: "8. The company made a terrible [prefix]judgment regarding the new policy.", opts: ["un", "dis", "mis", "il"], a: "mis" },
+            { text: "9. Our travel [root]ment had to be changed at the last minute.", opts: ["arrange", "agree", "manage", "judge"], a: "arrange" },
+            { text: "10. Cultural aware[suffix] is vital for international business.", opts: ["ment", "ness", "tion", "ity"], a: "ness" },
+            { text: "11. The local tradi[suffix] requires taking off your shoes.", opts: ["ment", "ness", "tion", "ity"], a: "tion" },
+            { text: "12. There is a strong similar[suffix] between Spanish and Italian food cultures.", opts: ["ment", "ness", "tion", "ity"], a: "ity" },
+            { text: "13. The chairs in the restaurant were incredibly uncomfort[suffix].", opts: ["al", "able", "ful", "ous"], a: "able" },
+            { text: "14. It is a highly tradition[suffix] meal in Greece.", opts: ["al", "able", "ful", "ous"], a: "al" },
+            { text: "15. Please be respect[suffix] of the elders in the room.", opts: ["al", "able", "ful", "less"], a: "ful" },
+            { text: "16. Leaving your bag unattended is very care[suffix].", opts: ["al", "able", "ful", "less"], a: "less" },
+            { text: "17. The spicy food made him feel very nerv[suffix].", opts: ["al", "able", "ful", "ous"], a: "ous" },
+            { text: "18. Eating insect delicacies is quite adventur[suffix].", opts: ["al", "able", "ful", "ous"], a: "ous" },
+            { text: "19. The presentation was completely [prefix]accurate.", opts: ["un", "in", "im", "mis"], a: "in" },
+            { text: "20. The CEO's deci[suffix] impacted the whole company.", opts: ["ment", "ness", "sion", "ity"], a: "sion" }
+        ];
+
+        function renderVocab() {
+            const container = document.getElementById('vocab-container');
+            let html = '';
+            vocabData.forEach((item, index) => {
+                let optionsHtml = `<option value="">--</option>` + item.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+                let sentence = item.text.replace(/\[.*?\]/, `<select id="v-${index}" class="inline-select">${optionsHtml}</select>`);
+                html += `<div style="margin-bottom: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.95rem;">${sentence}</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function checkVocab() {
+            let score = 0;
+            vocabData.forEach((item, index) => {
+                const sel = document.getElementById(`v-${index}`);
+                sel.classList.remove('correct', 'incorrect');
+                if(sel.value === item.a) {
+                    score++;
+                    sel.classList.add('correct');
+                } else {
+                    sel.classList.add('incorrect');
+                }
+            });
+            const feed = document.getElementById('vocab-feedback');
+            feed.className = score === 20 ? "feedback-banner success" : "feedback-banner info";
+            feed.innerHTML = score === 20 ? `✅ Perfect! You've mastered the word formation matrix.` : `📝 Keep going! You have ${score}/20 correct affixes applied. Fix the red ones.`;
+        }
+
+        // --- Phase 3B: Inductive Grammar Logic ---
+        const grammarData = [
+            { text: "1. I remember ______ (feel) completely shocked when he fed me by hand.", opts: ["to feel", "feeling"], a: "feeling" },
+            { text: "2. Don't forget ______ (leave) a tip on the table before you go.", opts: ["to leave", "leaving"], a: "to leave" },
+            { text: "3. I stopped ______ (eat) dairy last year for health reasons.", opts: ["to eat", "eating"], a: "eating" },
+            { text: "4. We were driving for hours, so we stopped ______ (eat) at a diner.", opts: ["to eat", "eating"], a: "to eat" },
+            { text: "5. Even though I was full, I went on ______ (eat) because it was delicious.", opts: ["to eat", "eating"], a: "eating" },
+            { text: "6. After living in Tokyo, she went on ______ (write) a book about sushi.", opts: ["to write", "writing"], a: "to write" },
+            { text: "7. Did you remember ______ (buy) the ingredients for the soup?", opts: ["to buy", "buying"], a: "to buy" },
+            { text: "8. I will never forget ______ (see) the Eiffel Tower for the first time.", opts: ["to see", "seeing"], a: "seeing" },
+            { text: "9. The professor stopped ______ (talk) when the students became noisy.", opts: ["to talk", "talking"], a: "talking" },
+            { text: "10. On my way home, I stopped ______ (buy) some milk.", opts: ["to buy", "buying"], a: "to buy" },
+            { text: "11. He went on ______ (complain) about the service for the entire meal.", opts: ["to complain", "complaining"], a: "complaining" },
+            { text: "12. She passed the beginner course and went on ______ (study) advanced culinary arts.", opts: ["to study", "studying"], a: "to study" },
+            { text: "13. I forgot ______ (lock) the door when I left this morning.", opts: ["to lock", "locking"], a: "to lock" },
+            { text: "14. I'll never forget ______ (meet) my best friend in college.", opts: ["to meet", "meeting"], a: "meeting" },
+            { text: "15. Please remember ______ (wash) your hands before eating injera.", opts: ["to wash", "washing"], a: "to wash" }
+        ];
+
+        function renderGrammar() {
+            const container = document.getElementById('grammar-container');
+            let html = '';
+            grammarData.forEach((item, index) => {
+                let optionsHtml = `<option value="">--</option>` + item.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+                let sentence = item.text.replace('______', `<select id="g-${index}" class="inline-select">${optionsHtml}</select>`);
+                html += `<div style="margin-bottom: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.95rem;">${sentence}</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function checkGrammar() {
+            let score = 0;
+            grammarData.forEach((item, index) => {
+                const sel = document.getElementById(`g-${index}`);
+                sel.classList.remove('correct', 'incorrect');
+                if(sel.value === item.a) {
+                    score++;
+                    sel.classList.add('correct');
+                } else {
+                    sel.classList.add('incorrect');
+                }
+            });
+            const feed = document.getElementById('grammar-feedback');
+            feed.className = score === 15 ? "feedback-banner success" : "feedback-banner error";
+            feed.innerHTML = score === 15 ? `✅ Excellent! Diagnostic passed with 15/15.` : `❌ Diagnostic Results: ${score}/15. Review the red items using the "Time Travel" and "Action Shift" rules above.`;
+        }
+
+        // --- Phase 4: Guided Practice Constraints ---
+        function checkGuided() {
+            const ans1 = document.getElementById('gp-1').value.toLowerCase();
+            const ans2 = document.getElementById('gp-2').value.toLowerCase();
+            const ans3 = document.getElementById('gp-3').value.toLowerCase();
+            const feed = document.getElementById('guided-feedback');
+
+            let errors = [];
+
+            if(ans1.length < 10) errors.push("Scenario 1 is too short.");
+            else if(!ans1.includes("remember") || !ans1.match(/ing\b/)) errors.push("Scenario 1: Ensure you use 'remember' + a gerund (-ing verb).");
+
+            if(ans2.length < 10) errors.push("Scenario 2 is too short.");
+            else if(!ans2.includes("forget") || !ans2.includes("to ")) errors.push("Scenario 2: Ensure you use 'forget' + infinitive (to + verb).");
+
+            if(ans3.length < 10) errors.push("Scenario 3 is too short.");
+            else if(!ans3.includes("stop") || !ans3.match(/ing\b/)) errors.push("Scenario 3: Ensure you use 'stop' + a gerund (-ing verb).");
+
+            if(errors.length === 0) {
+                feed.className = "feedback-banner success";
+                feed.innerHTML = "✅ Excellent! Syntactical constraints met perfectly. You are ready to write your blog.";
+            } else {
+                feed.className = "feedback-banner error";
+                feed.innerHTML = "❌ <strong>Syntax Errors Detected:</strong><br>" + errors.join("<br>");
+            }
+        }
+
+        // --- Phase 5: AI Evaluator Logic ---
+        function evaluateBlog() {
+            const text = document.getElementById('blog-input').value;
+            const apiBox = document.getElementById('api-box');
+            const apiLoading = document.getElementById('api-loading');
+            const apiResponse = document.getElementById('api-response');
+
+            if(text.trim().split(/\s+/).length < 50) {
+                apiBox.style.display = "block";
+                apiResponse.style.display = "block";
+                apiResponse.style.color = "#fca5a5";
+                apiResponse.innerHTML = "❌ SYSTEM ERROR: Input volume too low. Please write at least 50 words to initiate AI evaluation.";
+                return;
+            }
+
+            apiBox.style.display = "block";
+            apiLoading.style.display = "block";
+            apiResponse.style.display = "none";
+            apiResponse.style.color = "#e2e8f0";
+
+            // Simulate API delay
+            setTimeout(() => {
+                apiLoading.style.display = "none";
+                
+                // Analytical RegEx Checks based on the book's requirements
+                const hasQuestion = /\?/.test(text);
+                const hasFact = /\!/.test(text);
+                const hasExample = /(such as|for example|like|for instance)/i.test(text);
+                const hasOpinion = /(I think|I believe|I feel|in my opinion|I guess|I like|I prefer)/i.test(text);
+                const hasTargetVerb = /(remember|forget|stop|go on|went on)\s+(\w+ing|to\s+\w+)/i.test(text);
+
+                let report = `<strong>[AI COACH EVALUATION REPORT]</strong>\n\n`;
+                report += `Analyzing text volume... [PASS] (${text.split(/\s+/).length} words detected)\n\n`;
+                
+                report += `<strong>1. Sentence Variety Audit (Exercise C):</strong>\n`;
+                report += hasOpinion ? `[✔] Personal opinion detected.\n` : `[X] Missing personal opinion phrase (e.g., "I think...", "I believe...").\n`;
+                report += hasQuestion ? `[✔] Rhetorical question detected.\n` : `[X] Missing rhetorical question (needs a "?").\n`;
+                report += hasFact ? `[✔] Emphatic fact detected.\n` : `[X] Missing emphatic fact (needs an "!").\n`;
+                report += hasExample ? `[✔] Complex example phrasing detected.\n` : `[X] Missing complex example phrasing ("such as", "for example").\n`;
+                
+                report += `\n<strong>2. Syntactical Grammar Audit (Exercise B):</strong>\n`;
+                report += hasTargetVerb ? `[✔] Target Verb structure (Memory/Action + Gerund/Infinitive) detected.\n` : `[X] Missing target verb structure. Ensure you use 'remember -ing', 'stopped to', etc.\n`;
+
+                report += `\n<strong>3. Coach Recommendation:</strong>\n`;
+                if(hasQuestion && hasFact && hasExample && hasOpinion && hasTargetVerb) {
+                    report += `Outstanding structural variety! Your text reads dynamically and hits all advanced grammar constraints required for this unit. You successfully blended sentence types just like Ariadne's blog. Ready for submission.`;
+                } else {
+                    report += `You have strong content, but your structural architecture is missing key elements. Review the [X] marks above, revise your text to include those specific sentence types, and resubmit for evaluation.`;
+                }
+
+                apiResponse.innerHTML = report;
+                apiResponse.style.display = "block";
+
+            }, 2500); // 2.5 second simulated delay
+        }
+
+        // --- Phase 6: Wrap-Up Wheel Logic ---
+        const wheelPrompts = [
+            "Scenario: You are in Japan and someone corrected how you held your chopsticks. React!",
+            "Scenario: Give advice to a foreigner visiting your country about tipping at a restaurant.",
+            "Scenario: Describe a time you had to eat a very strange, unfamiliar food.",
+            "Scenario: You just realized you offended the host at an international dinner party. Apologize!",
+            "Scenario: Explain why you completely quit eating a specific type of junk food."
+        ];
+
+        function spinWheel() {
+            const wheel = document.getElementById('wheel-result');
+            wheel.innerHTML = "Spinning... ⏳";
+            wheel.classList.remove('shake-anim');
+            
+            let count = 0;
+            const interval = setInterval(() => {
+                wheel.innerHTML = wheelPrompts[count % wheelPrompts.length];
+                count++;
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                const finalChoice = wheelPrompts[Math.floor(Math.random() * wheelPrompts.length)];
+                wheel.innerHTML = `🎯 <strong>Your Scenario:</strong><br><span style="color: var(--accent-light);">${finalChoice}</span>`;
+                wheel.classList.add('shake-anim');
+            }, 2000);
+        }
+
+        // Initialize App
+        window.onload = () => {
+            renderWarmup();
+            renderVocab();
+            renderGrammar();
+        };
+    </script>
+</body>
+</html>
